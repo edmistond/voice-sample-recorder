@@ -1,0 +1,44 @@
+# Data directory (SQLite DB and audio files)
+data/
+
+# Go backend
+backend/voice-recorder
+backend/*.exe
+backend/*.dll
+backend/*.so
+backend/*.dylib
+backend/*.test
+backend/*.out
+backend/vendor/
+
+# Node.js / React frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+log/
+
+# Testing
+coverage/
+*.lcov
+.nyc_output/
+
+# Misc
+*.bak
+*.tmp
+*.temp
