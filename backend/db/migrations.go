@@ -191,6 +191,8 @@ func splitStatements(sql string) []string {
 }
 
 // SeedPrompts inserts default prompts if none exist
+// NOTE: Initial test prompts have been removed. Use the import-harvard.go tool to seed
+// the Harvard Sentences dataset, or insert prompts manually.
 func SeedPrompts(db *sql.DB) error {
 	var count int
 	if err := db.QueryRow("SELECT COUNT(*) FROM prompts").Scan(&count); err != nil {
@@ -198,21 +200,7 @@ func SeedPrompts(db *sql.DB) error {
 	}
 
 	if count == 0 {
-		log.Println("[DB] Seeding default prompts...")
-		seedSQL := `INSERT INTO prompts (text, source, category, word_count) VALUES
-('The quick brown fox jumps over the lazy dog.', 'generic', 'general', 9),
-('Please call Stella. Ask her to bring these things with her from the store.', 'generic', 'general', 13),
-('How much wood would a woodchuck chuck if a woodchuck could chuck wood?', 'generic', 'general', 14),
-('She sells seashells by the seashore.', 'generic', 'general', 6),
-('In 2024, the company reported record earnings of 3.5 billion dollars.', 'generic', 'technical', 11),
-('The meeting is scheduled for 2:30 PM in conference room B.', 'generic', 'technical', 10),
-('Temperatures will drop to minus five degrees overnight.', 'generic', 'technical', 8),
-('Please confirm your appointment by replying yes or no.', 'generic', 'general', 9);`
-
-		if _, err := db.Exec(seedSQL); err != nil {
-			return fmt.Errorf("failed to seed prompts: %w", err)
-		}
-		log.Println("[DB] Default prompts seeded")
+		log.Println("[DB] No prompts found. Run 'go run import-harvard.go' from the backend directory to seed the Harvard Sentences dataset.")
 	}
 	return nil
 }

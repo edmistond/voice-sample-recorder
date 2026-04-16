@@ -131,6 +131,24 @@ INSERT INTO prompts (text, source, category, word_count)
 VALUES ('Your prompt text here', 'custom', 'general', 5);
 ```
 
+### Importing Prompts from a File
+
+To bulk import prompts from a text file (one prompt per line):
+
+```bash
+# First, clear existing test prompts if needed
+sqlite3 data/recorder.db "DELETE FROM prompts WHERE source = 'generic';"
+
+# Import from file, calculating word count for each line
+cat harvard-phrases.txt | while IFS= read -r line; do
+  word_count=$(echo "$line" | wc -w | tr -d ' ')
+  escaped_line=$(echo "$line" | sed "s/'/''/g")
+  sqlite3 data/recorder.db "INSERT INTO prompts (text, source, category, word_count) VALUES ('$escaped_line', 'harvard', 'general', $word_count);"
+done
+```
+
+This will import each line as a prompt with `source='harvard'` and category `general`, calculating the word count automatically. Adjust the source/category values as needed for your dataset.
+
 A prompt management UI is planned for a future update.
 
 ## Development
